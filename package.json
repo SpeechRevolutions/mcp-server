@@ -1,0 +1,23 @@
+{
+  "name": "speechrevolutions-mcp-server",
+  "private": true,
+  "version": "1.0.0",
+  "description": "The hosted Speech Revolutions MCP server (https://mcp.speechrevolutions.com/mcp)",
+  "license": "MIT",
+  "scripts": {
+    "dev": "next dev -p 3010",
+    "build": "next build",
+    "start": "next start -p 3010",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "next": "^15.3.3",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "typescript": "^5.8.3"
+  }
+}
