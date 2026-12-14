@@ -27,9 +27,9 @@ Prompts: `meeting_notes` and `quote_finder`.
 **Sign-in.** OAuth 2.1, with `https://console.speechrevolutions.com` as the authorization server.
 The access token it issues is an ordinary API key, so billing, limits and revocation work as they
 do for direct API use. An API key also works: `Authorization: Bearer <key>`. A request without a
-credential gets HTTP 401 with a `WWW-Authenticate` header that points at the protected-resource
-metadata, which is what starts the sign-in in MCP clients. A lone `tools/list` or `prompts/list`
-is answered without a credential.
+credential can connect, list the tools and prompts, and call `try_example_transcription`; a call
+to any other tool gets HTTP 401 with a `WWW-Authenticate` header that points at the
+protected-resource metadata, which is what starts the sign-in in MCP clients.
 
 **Transport.** Stateless Streamable HTTP, written without an MCP SDK. A `tools/call` from a client
 that accepts `text/event-stream` gets progress notifications while it waits.

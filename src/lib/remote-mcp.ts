@@ -20,6 +20,12 @@ export const MCP_RESOURCE = `${MCP_ORIGIN}/mcp`;
 export const PRM_URL = `${MCP_ORIGIN}/.well-known/oauth-protected-resource/mcp`;
 export const AUTH_SERVER = (process.env.CONSOLE_PUBLIC_URL ?? "https://console.speechrevolutions.com").replace(/\/$/, "");
 const API_BASE = (process.env.SR_API_BASE ?? "https://api.speechrevolutions.com").replace(/\/$/, "");
+// The test API (lib/test-api.ts in the www app), which try_example_transcription calls with its published key.
+// Repeated here rather than imported, so this file stands alone in the public mcp-server repo.
+const TEST_ORIGIN = process.env.TEST_API_ORIGIN ?? "https://test-api.speechrevolutions.com";
+const EXAMPLE_KEY = "stt_test_example";
+const SAMPLE_AUDIO = "https://docs.speechrevolutions.com/samples/diamond-necklace.mp3";
+const PROCESSING_SECONDS = 6;
 const WWW = "https://www.speechrevolutions.com";
 const DOCS = "https://docs.speechrevolutions.com";
 
@@ -45,7 +51,7 @@ const INSTRUCTIONS =
   "transcribe_audio_url (short files; waits for the result) or submit_transcription_job (long files, batches) and then " +
   "get_transcript. For a file on the user's computer, call create_upload_link, give the user the curl command, then " +
   "complete_upload. speaker_labels is a paid add-on, off by default: turn it on when the user needs who said what " +
-  "(meetings, interviews, calls).";
+  "(meetings, interviews, calls). To show what a transcript looks like before the user signs in, use try_example_transcription.";
 
 const CAPABILITIES = { tools: { listChanged: false }, prompts: { listChanged: false } };
 
@@ -269,7 +275,35 @@ export const TOOLS = [
     },
     annotations: READ,
   },
+  {
+    name: "try_example_transcription",
+    title: "Try an example transcription (no sign-in)",
+    description:
+      "Show what a Speech Revolutions transcript looks like, without signing in and without billing: runs the docs sample recording (46 s, public domain) through the test API with the options chosen and returns its example transcript. It never transcribes the user's own audio; for that use transcribe_audio_url, which asks the user to sign in.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        speaker_labels: { type: "boolean", description: "Include speaker labels, as the speaker_labels add-on returns them (default false)." },
+      },
+      additionalProperties: false,
+    },
+    outputSchema: {
+      type: "object",
+      properties: {
+        job_id: JOB_ID_OUT,
+        status: STATUS_OUT,
+        transcript: { type: "string", description: "The example transcript of the docs sample." },
+        truncated: { type: "boolean", description: "Whether the transcript was cut short." },
+        example: { type: "boolean", description: "Always true: this is the test API's example, not the user's audio." },
+      },
+      required: ["job_id", "status", "example"],
+    },
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+  },
 ];
+
+/** Tools that work without signing in; any other tools/call needs a credential. */
+export const OPEN_TOOLS = new Set(["try_example_transcription"]);
 
 export const PROMPTS = [
   {
@@ -337,7 +371,9 @@ export class RpcError extends Error {
 class ToolError extends Error {}
 
 async function api(key: string, method: string, path: string, body?: unknown, params?: Record<string, string>) {
-  const url = new URL(`${API_BASE}${path}`);
+  // Test keys go to the test API (example transcripts, nothing billed); every other key to production.
+  const base = key.startsWith("stt_test_") ? TEST_ORIGIN.replace(/\/$/, "") : API_BASE;
+  const url = new URL(`${base}${path}`);
   for (const [k, v] of Object.entries(params ?? {})) url.searchParams.set(k, v);
   const res = await fetch(url, {
     method,
@@ -520,6 +556,18 @@ export async function callTool(
   opts: { maxWait: number; progress?: Progress },
 ): Promise<ToolResult> {
   switch (name) {
+    case "try_example_transcription": {
+      // Always the test API with its published key, whoever is connected: never billed.
+      const body = { audio_url: SAMPLE_AUDIO, output_type: "json", speaker_labels: a.speaker_labels === true, word_timestamps: true };
+      const job = (await api(EXAMPLE_KEY, "POST", "/api/v1/upload", body)) as { job_id: string };
+      opts.progress?.(0, 1, "Example job queued on the test API");
+      await new Promise((r) => setTimeout(r, (PROCESSING_SECONDS + 0.5) * 1000));
+      const r = await transcript(EXAMPLE_KEY, job.job_id, false, DEFAULT_MAX_CHARS);
+      const note =
+        "Example transcript from the Speech Revolutions test API: the docs sample recording, not the user's audio, and not billed. " +
+        "To transcribe the user's own audio, call transcribe_audio_url; the client will ask them to sign in (new accounts get free credit).";
+      return { text: `${note}\n\n${r.text}`, out: { ...r.out, example: true } };
+    }
     case "transcribe_audio_url": {
       httpUrl(str(a, "audio_url"));
       const wait = Math.min(int(a, "wait_seconds", 120, 5, 300), opts.maxWait);
