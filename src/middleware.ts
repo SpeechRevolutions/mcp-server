@@ -7,6 +7,7 @@ import { NextResponse, type NextRequest } from "next/server";
 const PATHS: Record<string, string> = {
   "/": "/remote-mcp/home",
   "/mcp": "/remote-mcp",
+  "/mcp/try": "/remote-mcp/try",
   "/.well-known/oauth-protected-resource": "/remote-mcp/prm",
   "/.well-known/oauth-protected-resource/mcp": "/remote-mcp/prm",
   "/.well-known/mcp/server-card.json": "/remote-mcp/server-card",

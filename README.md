@@ -39,7 +39,8 @@ that accepts `text/event-stream` gets progress notifications while it waits.
 | Path | Serves |
 |---|---|
 | `src/lib/remote-mcp.ts` | The server: tools, prompts, the REST calls, JSON-RPC handling |
-| `src/app/remote-mcp/route.ts` | `POST /mcp`: origin check, the 401 that starts OAuth, JSON or SSE reply |
+| `src/app/remote-mcp/route.ts` | `POST /mcp` (and `/mcp/try`, an alias) |
+| `src/lib/remote-mcp-http.ts` | Origin check, the 401 that starts OAuth, JSON or SSE reply |
 | `src/app/remote-mcp/prm/route.ts` | `/.well-known/oauth-protected-resource` (RFC 9728) |
 | `src/app/remote-mcp/server-card/route.ts` | `/.well-known/mcp/server-card.json` |
 | `src/app/remote-mcp/home/route.ts` | `/`: a short description |
