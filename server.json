@@ -1,0 +1,27 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.speechrevolutions/transcribe",
+  "title": "Speech Revolutions",
+  "description": "Transcribe audio and video with word timestamps, language detection and speaker labels.",
+  "version": "1.0.1",
+  "websiteUrl": "https://docs.speechrevolutions.com/mcp/",
+  "repository": {
+    "url": "https://github.com/SpeechRevolutions/mcp-server",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://www.speechrevolutions.com/brand/logo-square.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.speechrevolutions.com/mcp"
+    }
+  ]
+}

@@ -7,6 +7,23 @@ language detection and optional speaker labels, billed to your Speech Revolution
 To use it, add the server URL to your MCP client and sign in. Setup for each client:
 https://docs.speechrevolutions.com/mcp/
 
+## Install
+
+**Claude Code** (plugin):
+
+```
+/plugin install speech-revolutions --marketplace SpeechRevolutions/mcp-server
+```
+
+Or add the server directly: `claude mcp add --transport http speech-revolutions https://mcp.speechrevolutions.com/mcp`
+
+**Gemini CLI** (extension): `gemini extensions install https://github.com/SpeechRevolutions/mcp-server`
+
+**Cursor, ChatGPT, Claude.ai and other clients**: add `https://mcp.speechrevolutions.com/mcp` as a
+remote MCP server. Steps per client: https://docs.speechrevolutions.com/mcp/
+
+The first tool call that needs your account opens a sign-in; `try_example_transcription` works without one.
+
 ## What it does
 
 It is a thin layer over the public REST API (`https://api.speechrevolutions.com`). Each tool call

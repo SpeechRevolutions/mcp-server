@@ -1,0 +1,10 @@
+{
+  "name": "speech-revolutions",
+  "version": "1.0.1",
+  "description": "Speech-to-text for AI agents: transcribe audio and video with speaker labels, word timestamps and 99+ languages, billed to your Speech Revolutions account.",
+  "mcpServers": {
+    "speech-revolutions": {
+      "httpUrl": "https://mcp.speechrevolutions.com/mcp"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "speech-revolutions",
+  "owner": {
+    "name": "Speech Revolutions",
+    "url": "https://www.speechrevolutions.com"
+  },
+  "metadata": {
+    "description": "Speech Revolutions speech-to-text for Claude Code.",
+    "version": "1.0.1"
+  },
+  "plugins": [
+    {
+      "name": "speech-revolutions",
+      "source": "./",
+      "description": "Speech-to-text for AI agents: transcribe audio and video with speaker labels, word timestamps and 99+ languages, billed to your Speech Revolutions account.",
+      "author": {
+        "name": "Speech Revolutions",
+        "url": "https://www.speechrevolutions.com"
+      },
+      "homepage": "https://docs.speechrevolutions.com/mcp/",
+      "repository": "https://github.com/SpeechRevolutions/mcp-server",
+      "license": "MIT",
+      "category": "productivity",
+      "keywords": [
+        "speech-to-text",
+        "transcription",
+        "speaker-diarization",
+        "asr",
+        "audio",
+        "mcp"
+      ]
+    }
+  ]
+}

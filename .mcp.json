@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "speech-revolutions": {
+      "type": "http",
+      "url": "https://mcp.speechrevolutions.com/mcp"
+    }
+  }
+}
