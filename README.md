@@ -1,5 +1,7 @@
 # Speech Revolutions MCP server
 
+[![SpeechRevolutions/mcp-server MCP server](https://glama.ai/mcp/servers/SpeechRevolutions/mcp-server/badges/score.svg)](https://glama.ai/mcp/servers/SpeechRevolutions/mcp-server)
+
 The source of the hosted MCP server at **`https://mcp.speechrevolutions.com/mcp`**: speech-to-text
 from Claude, ChatGPT, Cursor and other MCP clients. Transcripts come back with word timestamps,
 language detection and optional speaker labels, billed to your Speech Revolutions account.
@@ -102,6 +104,25 @@ curl -s http://localhost:3010/mcp \
 
 Set them before `npm run build`: the metadata routes are built once, with the values in place at
 build time.
+
+## Run it over stdio
+
+The same tools as a local process, for clients that launch a command instead of connecting to a URL:
+
+```bash
+npm install
+SPEECHREVOLUTIONS_API_KEY=stt_... npm run stdio
+```
+
+As a client entry: `{"command": "npm", "args": ["run", "stdio", "--prefix", "/path/to/mcp-server"], "env": {"SPEECHREVOLUTIONS_API_KEY": "stt_..."}}`.
+Without a key, `try_example_transcription` still works. Set `SR_API_BASE=https://test-api.speechrevolutions.com`
+and the key `stt_test_example` to try every tool against the sandbox.
+
+## On Glama
+
+The server's [Glama listing](https://glama.ai/mcp/servers/SpeechRevolutions/mcp-server) lets you
+browse its tools and quality score, and try it in the browser with the
+[MCP Inspector](https://glama.ai/mcp/inspector) before installing anything.
 
 ## Links
 
